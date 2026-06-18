@@ -1,0 +1,35 @@
+[Unit]
+Description=linkding bookmark manager
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/sissbruecker/linkding:latest
+AutoUpdate=registry
+
+# The image sets no USER instruction — it runs as root (UID 0).
+# In rootless Podman the default user-namespace mapping makes root-in-container
+# equivalent to the service user on the host, so no UserNS=keep-id is needed.
+
+# Environment variables
+EnvironmentFile=%h/.config/containers/systemd/linkding.env
+EnvironmentFile=%h/.config/containers/systemd/linkding.override.env
+
+# Persistent data volume — holds db.sqlite3, favicons, previews and archives
+Volume=%h/data:/etc/linkding/data:Z
+
+# Port mapping — bind to localhost only, reverse proxy handles TLS
+PublishPort=127.0.0.1:9090:9090
+
+# Health check
+HealthCmd=curl -f http://localhost:9090/health || exit 1
+HealthInterval=30s
+HealthTimeout=10s
+HealthRetries=3
+
+[Service]
+Restart=always
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target
