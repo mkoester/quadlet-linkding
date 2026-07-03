@@ -132,7 +132,7 @@ which sqlite3 || sudo apt-get install -y sqlite3
 # 2. Create backup staging directory (owned by linkding, readable by backup-readers group)
 sudo mkdir -p /var/backups/linkding
 sudo chown linkding:backup-readers /var/backups/linkding
-sudo chmod 750 /var/backups/linkding
+sudo chmod 2750 /var/backups/linkding
 
 # 3. Symlink the backup service and timer from the repo
 sudo -u linkding mkdir -p ~linkding/.config/systemd/user
