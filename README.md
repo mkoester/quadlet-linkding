@@ -89,8 +89,7 @@ sudo -u linkding nano ~linkding/quadlet-linkding/linkding.override.env
 sudo -u linkding XDG_RUNTIME_DIR=/run/user/$(id -u linkding) systemctl --user restart linkding
 ```
 
-> The superuser is only created if it does not already exist. To change an existing
-> user's password later, use the Django admin or `manage.py`:
+> The superuser is only created if it does not already exist. To change an existing user's password later, use the Django admin or `manage.py`:
 > ```sh
 > sudo -u linkding XDG_RUNTIME_DIR=/run/user/$(id -u linkding) \
 >   podman exec -it systemd-linkding python manage.py changepassword <username>
@@ -116,12 +115,7 @@ Make sure the same hostname is listed in `LD_CSRF_TRUSTED_ORIGINS` (with the `ht
 
 ## Backup
 
-linkding stores everything under `/etc/linkding/data` inside the container
-(`~linkding/data/` on the host): the SQLite database `db.sqlite3` plus the
-`favicons`, `previews` and bookmark archive assets. The backup service snapshots
-the database; the asset directories can be picked up by a separate file-level
-backup if desired. See the [general backup setup](https://github.com/mkoester/quadlet-my-guidelines#backup)
-for the one-time server-wide setup.
+linkding stores everything under `/etc/linkding/data` inside the container (`~linkding/data/` on the host): the SQLite database `db.sqlite3` plus the `favicons`, `previews` and bookmark archive assets. The backup service snapshots the database; the asset directories can be picked up by a separate file-level backup if desired. See the [general backup setup](https://github.com/mkoester/quadlet-my-guidelines#backup) for the one-time server-wide setup.
 
 The backup service uses `sqlite3 .backup` for a consistent online snapshot that correctly handles WAL files.
 
