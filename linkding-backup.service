@@ -3,5 +3,6 @@ Description=linkding backup
 
 [Service]
 Type=oneshot
+UMask=0027
 # Consistent SQLite snapshot (safe for online backup, handles WAL files correctly)
 ExecStart=/usr/bin/sqlite3 %h/data/db.sqlite3 ".backup '/var/backups/linkding/db.sqlite3'"
